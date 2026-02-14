@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Date Planner - AI-Powered Valentine's Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #E91E63;
+            --secondary-pink: #F48FB1;
+            --dark-pink: #C2185B;
+            --light-pink: #FCE4EC;
+            --white: #FFFFFF;
+            --dark: #212121;
+            --gray: #757575;
+            --shadow: rgba(233, 30, 99, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #E91E63 0%, #F48FB1 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hearts-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: rotate(-45deg);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -25px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 25px;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(4) { left: 70%; animation-delay: 6s; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(-45deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(-45deg); opacity: 0; }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .logo-text {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .heart-icon {
+            font-size: 32px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 10;
+            padding: 100px 20px;
+        }
+
+        .main-title {
+            font-size: 72px;
+            font-family: 'Pacifico', cursive;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .highlight {
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            padding: 18px 40px;
+            font-size: 20px;
+            background-color: var(--white);
+            color: var(--primary-pink);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .arrow {
+            margin-left: 10px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .how-it-works {
+            padding: 80px 50px;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            color: var(--primary-pink);
+            margin-bottom: 60px;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--light-pink);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .step-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .step p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .planner-section {
+            padding: 80px 50px;
+            background: linear-gradient(to bottom, #FFFFFF, #FCE4EC);
+        }
+
+        .planner-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .vibe-selector,
+        .location-selector {
+            margin-bottom: 40px;
+        }
+
+        .vibe-selector h3,
+        .location-selector h3 {
+            font-size: 28px;
+            color: var(--primary-pink);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .vibe-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .vibe-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .vibe-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .vibe-card.selected {
+            border-color: var(--primary-pink);
+            background-color: var(--light-pink);
+        }
+
+        .vibe-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .vibe-card h4 {
+            color: var(--primary-pink);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .vibe-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--primary-pink);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .required {
+            color: #f44336;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--secondary-pink);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 10px var(--shadow);
+        }
+
+        .input-group input.error {
+            border-color: #f44336;
+        }
+
+        .budget-display {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .budget-breakdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .budget-item {
+            text-align: center;
+        }
+
+        .budget-item span {
+            display: block;
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .generate-button {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .generate-button:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .generate-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .results-section {
+            padding: 80px 50px;
+            background-color: var(--white);
+            display: none;
+        }
+
+        .results-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline-container {
+            padding: 20px;
+        }
+
+        .timeline-item {
+            background-color: var(--light-pink);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-pink);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .timeline-time {
+            color: var(--primary-pink);
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .timeline-location {
+            color: var(--primary-pink);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-cost {
+            color: #4CAF50;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .cost-percentage {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-left: 10px;
+        }
+
+        .total-cost {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .total-cost > div {
+            margin: 8px 0;
+        }
+
+        .budget-status {
+            margin-top: 15px;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .budget-status.under-budget {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .budget-status.over-budget {
+            background: rgba(244, 67, 54, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-button {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .regenerate-button {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+
+        .action-buttons button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--primary-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay p {
+            color: var(--white);
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 48px;
+            }
+            
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .vibe-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hearts-background">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="logo">
+                <span class="heart-icon">💗</span>
+                <span class="logo-text">Perfect Date</span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('hero')">Home</a></li>
+                <li><a onclick="scrollToSection('how-it-works')">How It Works</a></li>
+                <li><a onclick="scrollToSection('planner')">Plan Your Date</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="main-title">
+                Plan Your <span class="highlight">Perfect Date</span>
+            </h1>
+            <p class="subtitle">AI-powered personalized date experiences with smart budget allocation</p>
+            <button class="cta-button" onclick="scrollToSection('planner')">
+                Start Planning
+                <span class="arrow">→</span>
+            </button>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-icon">🎯</div>
+                <h3>1. Select Your Vibe</h3>
+                <p>Choose from Cozy, Adventure, Budget-Friendly, or Luxury</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">💰</div>
+                <h3>2. Set Your Budget</h3>
+                <p>Enter your total budget - we'll distribute it intelligently</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">✨</div>
+                <h3>3. AI Allocation</h3>
+                <p>Smart algorithm distributes budget based on activity priority</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">💝</div>
+                <h3>4. Enjoy!</h3>
+                <p>Follow your custom budget-optimized date plan</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="planner" class="planner-section">
+        <h2 class="section-title">Create Your Perfect Date</h2>
+        
+        <div class="planner-container">
+            <div class="vibe-selector">
+                <h3>Select Your Vibe</h3>
+                <div class="vibe-options">
+                    <div class="vibe-card" data-vibe="cozy" onclick="selectVibe('cozy')">
+                        <div class="vibe-icon">🏠</div>
+                        <h4>Cozy</h4>
+                        <p>Intimate & Relaxed</p>
+                    </div>
+                    <div class="vibe-card" data-vibe="adventure" onclick="selectVibe('adventure')">
+                        <div class="vibe-icon">🎢</div>
+                        <h4>Adventure</h4>
+                        <p>Exciting & Thrilling</p>
+                    </div>
+                    <div class="vibe-card" data-vibe="budget" onclick="selectVibe('budget')">
+                        <div class="vibe-icon">💰</div>
+                        <h4>Budget</h4>
+                        <p>Affordable & Fun</p>
+                    </div>
+                    <div class="vibe-card" data-vibe="luxury" onclick="selectVibe('luxury')">
+                        <div class="vibe-icon">👑</div>
+                        <h4>Luxury</h4>
+                        <p>Premium & Elegant</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="location-selector">
+                <h3>Location & Budget</h3>
+                <div class="input-group">
+                    <label for="location-input">Where are you? <span class="required">*</span></label>
+                    <input type="text" id="location-input" placeholder="Enter your city (e.g., Mathura, India)" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="budget-input">Your Total Budget (₹) <span class="required">*</span></label>
+                    <input type="number" id="budget-input" placeholder="Enter your total budget (min. ₹500)" min="500" step="100" oninput="updateBudgetDisplay()">
+                </div>
+
+                <div id="budget-display" class="budget-display">
+                    <div>Total Budget: ₹<span id="budget-amount">0</span></div>
+                    <div class="budget-breakdown">
+                        <div class="budget-item">
+                            <span>Activities</span>
+                            <strong id="activity-count">0</strong>
+                        </div>
+                        <div class="budget-item">
+                            <span>Avg. Per Activity</span>
+                            <strong>₹<span id="per-activity">0</span></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="date-time">Date & Time (Optional)</label>
+                    <input type="datetime-local" id="date-time">
+                </div>
+            </div>
+
+            <button class="generate-button" id="generate-btn" onclick="generateDate()">
+                ✨ Generate My Perfect Date
+            </button>
+        </div>
+    </section>
+
+    <section id="results" class="results-section">
+        <h2 class="section-title">Your Perfect Date Timeline</h2>
+        
+        <div class="results-container">
+            <div class="timeline-container">
+                <div id="timeline"></div>
+                <div id="total-cost-display"></div>
+                
+                <div class="action-buttons">
+                    <button class="share-button" onclick="shareDate()">📤 Share Your Date</button>
+                    <button class="regenerate-button" onclick="generateDate()">🔄 Generate New Date</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Made with 💗 by Team Paranoia</p>
+        <p>GLA University | Valentine's Day 2026</p>
+        <p style="margin-top: 10px; font-size: 14px;">Divyanshi • Akshra Pandey • Anushka</p>
+        <p style="margin-top: 10px; font-size: 12px; opacity: 0.8;">Dynamic Budget Edition v2.0</p>
+    </footer>
+
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Creating your perfect date...</p>
+    </div>
+
+    <script>
+        'use strict';
+
+        // STATE MANAGEMENT
+        const state = {
+            selectedVibe: null,
+            userBudget: 0,
+            location: '',
+            dateTime: null,
+            currentDatePlan: null,
+            activityCount: 4
+        };
+
+        // ACTIVITY DATABASE - NO HARDCODED PRICES
+        const activityDatabase = {
+            cozy: [
+                {
+                    id: 'cozy_1',
+                    title: 'Pottery Making Class',
+                    description: 'Create something beautiful together at a pottery studio. Get your hands dirty while making ceramic pieces as memorable keepsakes.',
+                    location: 'Artisan Pottery Studio',
+                    priority: 3,
+                    time: '4:00 PM'
+                },
+                {
+                    id: 'cozy_2',
+                    title: 'Bookstore Café Date',
+                    description: 'Browse through books while sipping hot chocolate in a cozy corner. Share your favorite stories and discover new authors together.',
+                    location: 'Chapter & Brew Bookstore',
+                    priority: 2,
+                    time: '6:00 PM'
+                },
+                {
+                    id: 'cozy_3',
+                    title: 'Home Baking Session',
+                    description: 'Bake fresh cookies or a cake together in the warmth of home. Decorate your creations and enjoy them with tea.',
+                    location: 'Home Kitchen',
+                    priority: 2,
+                    time: '7:30 PM'
+                },
+                {
+                    id: 'cozy_4',
+                    title: 'Stargazing at Home',
+                    description: 'Set up blankets on the balcony or terrace, download a stargazing app, and identify constellations while cuddling.',
+                    location: 'Home/Balcony',
+                    priority: 1,
+                    time: '9:30 PM'
+                }
+            ],
+            adventure: [
+                {
+                    id: 'adv_1',
+                    title: 'Zip-lining Adventure',
+                    description: 'Soar through the air on exciting ziplines! Feel the adrenaline rush as you fly over scenic landscapes together.',
+                    location: 'Adventure Park',
+                    priority: 4,
+                    time: '3:00 PM'
+                },
+                {
+                    id: 'adv_2',
+                    title: 'Laser Tag Battle',
+                    description: 'Team up or compete against each other in an intense laser tag arena. Strategy, stealth, and lots of laughs!',
+                    location: 'Laser Quest Arena',
+                    priority: 3,
+                    time: '5:00 PM'
+                },
+                {
+                    id: 'adv_3',
+                    title: 'Street Food Safari',
+                    description: 'Explore the city on foot trying different street food stalls. Rate each dish and discover hidden culinary gems.',
+                    location: 'Old City Food Streets',
+                    priority: 2,
+                    time: '7:00 PM'
+                },
+                {
+                    id: 'adv_4',
+                    title: 'Late Night Arcade',
+                    description: 'Compete in classic arcade games, racing simulators, and VR experiences. Collect tickets and win prizes!',
+                    location: 'GameZone Arcade',
+                    priority: 3,
+                    time: '9:00 PM'
+                }
+            ],
+            budget: [
+                {
+                    id: 'bud_1',
+                    title: 'Temple/Church Visit & Walk',
+                    description: 'Visit a beautiful temple or historic church, enjoy the peaceful atmosphere, then take a romantic walk around the grounds.',
+                    location: 'Heritage Temple/Church',
+                    priority: 1,
+                    time: '5:00 PM'
+                },
+                {
+                    id: 'bud_2',
+                    title: 'DIY Photo Scavenger Hunt',
+                    description: 'Create a list of fun photo challenges around the city. Take creative selfies and photos at each location!',
+                    location: 'City Landmarks',
+                    priority: 1,
+                    time: '6:00 PM'
+                },
+                {
+                    id: 'bud_3',
+                    title: 'Lake/River Side Evening',
+                    description: 'Watch the sunset by the water, skip stones, and enjoy the peaceful ambiance. Bring some homemade snacks to share.',
+                    location: 'Lakefront/Riverside',
+                    priority: 2,
+                    time: '7:30 PM'
+                },
+                {
+                    id: 'bud_4',
+                    title: 'Local Chaat Corner',
+                    description: 'Visit a famous local chaat stall and try all the different varieties. Spicy, tangy, and absolutely delicious!',
+                    location: 'Popular Chaat Corner',
+                    priority: 2,
+                    time: '9:00 PM'
+                }
+            ],
+            luxury: [
+                {
+                    id: 'lux_1',
+                    title: 'Private Couple Photography Session',
+                    description: 'Professional photographer captures your special moments in elegant locations. Receive edited high-quality photos to treasure forever.',
+                    location: 'Premium Photo Studio/Garden',
+                    priority: 3,
+                    time: '4:00 PM'
+                },
+                {
+                    id: 'lux_2',
+                    title: 'Rooftop Fine Dining',
+                    description: 'Seven-course tasting menu at an exclusive rooftop restaurant with panoramic city views. Each dish is a work of art.',
+                    location: 'Sky Lounge Restaurant',
+                    priority: 4,
+                    time: '7:00 PM'
+                },
+                {
+                    id: 'lux_3',
+                    title: 'Private Concert/Jazz Lounge',
+                    description: 'Enjoy live jazz music in an intimate lounge setting with premium cocktails. Request your favorite songs!',
+                    location: 'Elite Jazz Club',
+                    priority: 3,
+                    time: '9:30 PM'
+                },
+                {
+                    id: 'lux_4',
+                    title: 'Late Night Luxury Dessert Bar',
+                    description: 'Indulge in molecular gastronomy desserts, gold-dusted chocolates, and signature cocktails at an upscale dessert lounge.',
+                    location: 'The Velvet Spoon',
+                    priority: 4,
+                    time: '11:30 PM'
+                }
+            ]
+        };
+
+        // BUDGET CALCULATOR CLASS
+        class BudgetCalculator {
+            static distributeSmartly(totalBudget, activities) {
+                const totalPriority = activities.reduce((sum, act) => sum + act.priority, 0);
+                
+                let distributed = activities.map(activity => {
+                    const budgetShare = (activity.priority / totalPriority) * totalBudget;
+                    return {
+                        ...activity,
+                        calculatedCost: Math.floor(budgetShare),
+                        percentage: 0
+                    };
+                });
+                
+                let actualTotal = distributed.reduce((sum, act) => sum + act.calculatedCost, 0);
+                
+                if (actualTotal < totalBudget) {
+                    const remainder = totalBudget - actualTotal;
+                    const highestPriorityIndex = distributed.reduce((maxIdx, act, idx, arr) => 
+                        act.priority > arr[maxIdx].priority ? idx : maxIdx, 0
+                    );
+                    distributed[highestPriorityIndex].calculatedCost += remainder;
+                    actualTotal = totalBudget;
+                }
+                
+                distributed.forEach(act => {
+                    act.percentage = ((act.calculatedCost / actualTotal) * 100).toFixed(1);
+                });
+                
+                return distributed;
+            }
+
+            static validate(activities, totalBudget) {
+                const actualTotal = activities.reduce((sum, act) => sum + act.calculatedCost, 0);
+                return {
+                    isValid: actualTotal <= totalBudget,
+                    actualTotal: actualTotal,
+                    difference: totalBudget - actualTotal,
+                    overBudget: actualTotal > totalBudget
+                };
+            }
+        }
+
+        // UI FUNCTIONS
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function selectVibe(vibe) {
+            state.selectedVibe = vibe;
+            
+            document.querySelectorAll('.vibe-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            const selectedCard = document.querySelector(`[data-vibe="${vibe}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('selected');
+            }
+            
+            updateBudgetDisplay();
+        }
+
+        function updateBudgetDisplay() {
+            const budgetInput = document.getElementById('budget-input');
+            const budgetDisplay = document.getElementById('budget-display');
+            
+            state.userBudget = parseInt(budgetInput.value) || 0;
+            
+            if (state.userBudget > 0 && state.selectedVibe) {
+                const activities = activityDatabase[state.selectedVibe];
+                const activityCount = activities.length;
+                const perActivity = Math.floor(state.userBudget / activityCount);
+                
+                document.getElementById('budget-amount').textContent = state.userBudget;
+                document.getElementById('activity-count').textContent = activityCount;
+                document.getElementById('per-activity').textContent = perActivity;
+                
+                budgetDisplay.style.display = 'block';
+            } else {
+                budgetDisplay.style.display = 'none';
+            }
+        }
+
+        // GENERATE DATE
+        function generateDate() {
+            try {
+                if (!state.selectedVibe) {
+                    alert('❌ Please select a vibe for your date!');
+                    scrollToSection('planner');
+                    return;
+                }
+                
+                const locationInput = document.getElementById('location-input');
+                const location = locationInput.value.trim();
+                if (!location) {
+                    alert('❌ Please enter a location!');
+                    locationInput.focus();
+                    locationInput.classList.add('error');
+                    setTimeout(() => locationInput.classList.remove('error'), 2000);
+                    return;
+                }
+                
+                const budgetInput = document.getElementById('budget-input');
+                const budget = parseInt(budgetInput.value);
+                
+                if (!budget || isNaN(budget)) {
+                    alert('❌ Please enter your budget!');
+                    budgetInput.focus();
+                    budgetInput.classList.add('error');
+                    setTimeout(() => budgetInput.classList.remove('error'), 2000);
+                    return;
+                }
+                
+                if (budget < 500) {
+                    alert('❌ Minimum budget is ₹500. Please enter at least ₹500!');
+                    budgetInput.focus();
+                    budgetInput.classList.add('error');
+                    setTimeout(() => budgetInput.classList.remove('error'), 2000);
+                    return;
+                }
+                
+                state.location = location;
+                state.userBudget = budget;
+                state.dateTime = document.getElementById('date-time').value;
+                
+                showLoading(true);
+                
+                setTimeout(() => {
+                    try {
+                        const datePlan = createDynamicDatePlan();
+                        state.currentDatePlan = datePlan;
+                        displayDatePlan(datePlan);
+                        showLoading(false);
+                    } catch (error) {
+                        console.error('Error creating date plan:', error);
+                        showLoading(false);
+                        alert('❌ Error creating date plan. Please try again!');
+                    }
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Error in generateDate:', error);
+                showLoading(false);
+                alert('❌ Something went wrong. Please refresh and try again!');
+            }
+        }
+
+        function createDynamicDatePlan() {
+            const activities = activityDatabase[state.selectedVibe];
+            
+            if (!activities || activities.length === 0) {
+                throw new Error('No activities found for selected vibe');
+            }
+            
+            const activitiesWithCosts = BudgetCalculator.distributeSmartly(
+                state.userBudget,
+                activities
+            );
+            
+            const validation = BudgetCalculator.validate(activitiesWithCosts, state.userBudget);
+            
+            return {
+                vibe: state.selectedVibe,
+                location: state.location,
+                budget: state.userBudget,
+                activities: activitiesWithCosts,
+                totalCost: validation.actualTotal,
+                validation: validation
+            };
+        }
+
+        function displayDatePlan(datePlan) {
+            document.getElementById('results').style.display = 'block';
+            scrollToSection('results');
+            
+            const timelineContainer = document.getElementById('timeline');
+            timelineContainer.innerHTML = '';
+            
+            datePlan.activities.forEach((activity, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.style.animationDelay = `${index * 0.1}s`;
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-time">${activity.time}</div>
+                    <div class="timeline-title">${activity.title}</div>
+                    <div class="timeline-description">${activity.description}</div>
+                    <div class="timeline-location">📍 ${activity.location}, ${datePlan.location}</div>
+                    <div class="timeline-cost">
+                        💰 ₹${activity.calculatedCost}
+                        <span class="cost-percentage">(${activity.percentage}% of budget)</span>
+                    </div>
+                `;
+                
+                timelineContainer.appendChild(timelineItem);
+            });
+
+            const totalCostDiv = document.getElementById('total-cost-display');
+            const budgetStatus = datePlan.validation.isValid ? 'under-budget' : 'over-budget';
+            const statusText = datePlan.validation.isValid 
+                ? `✅ Perfectly within budget! (Saved ₹${datePlan.validation.difference})` 
+                : `⚠️ Over budget by ₹${Math.abs(datePlan.validation.difference)}`;
+            
+            totalCostDiv.innerHTML = `
+                <div class="total-cost">
+                    <div>💰 Total Budget: ₹${datePlan.budget}</div>
+                    <div>💵 Total Allocated: ₹${datePlan.totalCost}</div>
+                    <div class="budget-status ${budgetStatus}">
+                        ${statusText}
+                    </div>
+                </div>
+            `;
+        }
+
+        // SHARE FUNCTION
+        function shareDate() {
+            if (!state.currentDatePlan) {
+                alert('⚠️ Please generate a date plan first!');
+                return;
+            }
+            
+            const plan = state.currentDatePlan;
+            const shareText = `💗 My Perfect ${capitalizeFirst(plan.vibe)} Date Plan 💗\n\n📍 Location: ${plan.location}\n💰 Budget: ₹${plan.budget}\n📊 Total Cost: ₹${plan.totalCost}\n\n✨ Activities:\n${plan.activities.map((a, i) => `${i+1}. ${a.title} - ₹${a.calculatedCost}`).join('\n')}\n\n🎯 Create your perfect date plan too!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Perfect Date Plan',
+                    text: shareText
+                }).catch(err => {
+                    console.log('Share cancelled or failed:', err);
+                    fallbackCopy(shareText);
+                });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareText)
+                    .then(() => {
+                        alert('✅ Date plan copied to clipboard! Share it with your special someone 💗');
+                    })
+                    .catch(err => {
+                        console.log('Clipboard error:', err);
+                        fallbackCopy(shareText);
+                    });
+            } else {
+                fallbackCopy(shareText);
+            }
+        }
+        
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            
+            try {
+                textarea.select();
+                textarea.setSelectionRange(0, 99999);
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                if (successful) {
+                    alert('✅ Date plan copied! Paste and share it 💗');
+                } else {
+                    showSharePrompt(text);
+                }
+            } catch (err) {
+                document.body.removeChild(textarea);
+                showSharePrompt(text);
+            }
+        }
+
+        function showSharePrompt(text) {
+            const userCopy = prompt('📋 Copy this text to share your date plan:', text);
+            if (userCopy !== null) {
+                alert('💗 Share your amazing date plan with someone special!');
+            }
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'flex' : 'none';
+        }
+
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Initialize
+        console.log('✨ Perfect Date Planner loaded successfully!');
+        console.log('💗 Made by Team Paranoia - GLA University');
+    </script>
+</body>
+</html>
